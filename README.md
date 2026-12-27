@@ -1,24 +1,24 @@
 # Native Easing for Premiere Pro
 
-[**Download Native Easing 0.0.5 for Mac**](https://github.com/canyazbahar/native-ease-updates/releases/download/v0.0.5/Native-Easing-0.0.5.zip) · [Install with AI](#install-with-claude-or-chatgpt)
+[**Download Native Easing 0.0.6 for Mac**](https://github.com/canyazbahar/native-ease-updates/releases/download/v0.0.6/Native-Easing-0.0.6.zip) · [Install with AI](#install-with-claude-or-chatgpt)
 
-Apply easing to selected Premiere keyframes across multiple properties. Edit speed and influence, drag curve handles and undo a multi-row edit in one step. Free for lifetime personal and commercial use of 0.0.5.
+Apply easing to selected Premiere keyframes across multiple properties. Edit speed and influence, drag curve handles and undo a multi-row edit in one step. Free for lifetime personal and commercial use of 0.0.6.
 
 **Requirements** — Apple silicon Mac, macOS 13 or later and Premiere Pro **26.5.3 build 7** running natively. Other builds, Rosetta, Intel Macs and Windows are unsupported. The panel uses private Premiere interfaces. Try a disposable project first.
 
-**Using 0.0.4?** Choose Options → About → Check for updates, then restart Premiere after installation. For earlier versions, follow the [manual upgrade steps](#upgrade-an-earlier-version).
+**Using 0.0.4 or 0.0.5?** Choose Options → About → Check for updates, then restart Premiere after installation. For earlier versions, follow the [manual upgrade steps](#upgrade-an-earlier-version).
 
 ## Install on your Mac
 
 1. Download the **release ZIP** above. Check its SHA-256 against the table below. Unzip with Finder.
-2. Double-click **Install-Native-Easing.command**. It verifies the panel files and installs them for your account. It never asks for a password. Run it without `sudo`.
+2. Double-click **Install-Native-Easing.command**. It verifies the panel files and installs them for your account. This manual route skips the agent confirmation prompt. Run it without `sudo`.
 3. If Premiere is open, save your work and restart it. Choose **Window → Extensions → Native Easing**. The panel should show the Simple Presets grid.
 
 Keep the whole extracted folder together. The installer uses the panel files next to it and works offline. GitHub’s two automatic source archives contain only a version number.
 
 ## Upgrade an earlier version
 
-Version 0.0.4 can install the signed update from Options → About. For 0.0.1 through 0.0.3 or a manual upgrade, use the full ZIP and follow these steps.
+Versions 0.0.4 and 0.0.5 can install the signed update from Options → About. For 0.0.1 through 0.0.3 or a manual upgrade, use the full ZIP and follow these steps.
 
 1. Verify the ZIP, save your work and quit Premiere.
 2. In Finder, choose **Go → Go to Folder** and enter `~/Library/Application Support/Adobe/CEP/extensions/`.
@@ -28,9 +28,9 @@ Version 0.0.4 can install the signed update from Options → About. For 0.0.1 th
 
 ## If macOS says Not Opened
 
-There can be two separate checks. **Install-Native-Easing.command** runs the installer. **NativeEasing.bundle** is the native plug-in Premiere loads. Approving one may still leave the other blocked.
+When you run **Install-Native-Easing.command**, macOS may ask you to approve the installer once. After you approve and run it, the installer clears the download quarantine attribute from the installed **Native Easing** folder so Premiere can load **NativeEasing.bundle** without a second prompt. If you install manually with Finder instead, macOS may still ask about **NativeEasing.bundle** separately.
 
-The installer has a detached publisher signature. The installer and native plug-in lack Apple notarization. The CEP package is self-signed. A matching checksum confirms the download matches this release. It cannot guarantee safety. Stop if the checksum differs, you do not trust the source or macOS reports malware or damage.
+The installer has a detached publisher signature. Apple has not notarized this release. The CEP package is self-signed. A matching checksum confirms the download matches this release. It cannot guarantee safety. Stop if the checksum differs, you do not trust the source or macOS reports malware or damage.
 
 ### Install-Native-Easing.command
 
@@ -46,41 +46,41 @@ If macOS does not offer approval for the plug-in, stop. Keep Gatekeeper and quar
 
 ## Install with Claude or ChatGPT
 
+For a new installation, your assistant starts a system authentication prompt. Approve it with Touch ID, Apple Watch or your Mac password. Cancel to stop. Only macOS receives your credentials. Existing verified copies need no new approval. The installer clears quarantine on the installed extension so Premiere loads it in one shot.
+
 Give the full ZIP to an assistant with local access to your Mac and send this request.
 
-> Install Native Easing 0.0.5 for my Mac account. Follow the [official agent instructions](https://github.com/canyazbahar/native-ease-updates#install-with-claude-or-chatgpt). Verify the publisher signature and run the compatibility check, installation and verification yourself. Keep existing projects open and preserve my settings. If macOS asks for approval, pause and tell me which file it names. Report what you verified and whether Premiere needs a restart.
+> Install Native Easing 0.0.6 for my Mac account. Follow the [official agent instructions](https://github.com/canyazbahar/native-ease-updates#install-with-claude-or-chatgpt). Verify the publisher signature and run the agent installer once. Keep existing projects open and preserve my settings. Let me confirm in macOS. Report what you verified and whether Premiere needs a restart.
 
 ### For the local assistant
 
 1. Confirm the user asked you to install Native Easing. If you only have chat access, explain that you can guide them. Never request a password or administrator privileges.
 2. Compare the official ZIP’s SHA-256 with [the table below](#check-the-download) before extracting it to a fresh folder with Finder or `ditto -x -k --qtn`. Review the installer. Keep all files together. If macOS has blocked a file, pause for the owner’s decision. If an older public copy exists, follow the [manual upgrade steps](#upgrade-an-earlier-version) with the owner’s permission.
-3. In the extracted folder, run the complete block below in a fresh zsh session as the user. It checks the installer hash, verifies the publisher signature included here and runs the three installer steps. The signature is embedded in the command so there is no second download.
+3. In the extracted folder, run the complete block below in a fresh zsh session as the user. It checks the installer hash, verifies the publisher signature included here and runs the agent installer once. The signature is embedded in the command so there is no second download.
 
 <details>
-<summary>Verify and install Native Easing 0.0.5</summary>
+<summary>Verify and install Native Easing 0.0.6</summary>
 
 ```zsh
 (
   set -eu
   file=./Install-Native-Easing.command
   test -f "$file" && test ! -L "$file" || exit 1
-  printf '%s  %s\n' 'd37cc9aa629cda0894849390bc1573e4bff95e70a42859c9e3a1262fc8eae1ff' "$file" | /usr/bin/shasum -a 256 -c -
+  printf '%s  %s\n' '783728c18db39350a069be3b3b5d2942c06fea1f8303d75a83f5e59134353eb9' "$file" | /usr/bin/shasum -a 256 -c -
   work=$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/NativeEasingCheck.XXXXXXXX")
   trap '/bin/rm -f "$work/installer.sig" "$work/verify.pem" && /bin/rmdir "$work"' EXIT
   /usr/bin/sed -n '/^-----BEGIN PUBLIC KEY-----$/,/^-----END PUBLIC KEY-----$/p' "$file" > "$work/verify.pem"
-  printf '%s' 'WQHsRYGCVIlP3FpPtqb8AGi/otSDfMWyy+s2chWltEVZJVWIx7dlWGnDuYhwpSFa5y1boiNe9Gdu7CAKpVlPE/NvBtFeISIzCi4xnLgpDQ7WKb1igMYX/eAOFGiYOMtNam839h7bdiKt1X41srojZub6oE3vY3IcwyQIxn2bEMdVBe0xvnQHmAlIvfRS6cLjF/nRzp7K+T+bNBOPULIUBqVSlxzRQ23V+3/e1kdGSMtLmwhOyqY1PNiBbesqsLsGRUNRbtpZ5yCaQAtxPC8yxu1YZyDm055k6OGR0GLgjj6jSAF3Kq6s9Hw/ttTfntLJRTM3t4DWxpSePsfEsCmG8QxEPJBd4sD8yG9VIE71U5wijJ5r4e4porBe7guVX5vEj5kFzwJ/01PkTufAD8gjWZvrA4bDsXVVeLDljLoQDee34W3rJ+0Eun5SlYXKfXeUz46FuspNQjk8RxA8NkKOmo59hiyIHnC1h32Hc9AELS4DR5oYi1EnEpYE9QwCdqXw' | /usr/bin/openssl base64 -d -A -out "$work/installer.sig"
+  printf '%s' 'YEiOuh1WyIMjoe/BfecRbt76774fY0FDXMq11j5aSg+unWPukjTXCWzXYOfSiqNIHniI/DHseHJzOjN7/tAxYNdHYnyG4ePaHVuzPRETm34UAG4jUPCW+JJ+RzEYREV1DRUZHncnVpZSefWLf2a4FYPuTIR0Cytc+Ewx+oITD86NKD5D+JjTBCa+W62aHVYhoNKyWTV5dR1bBYeb3zu1tCg1h87hgIVIfcC7d1XxYsP6wd4rERqAxwQxfvoiqoCTYgXQoIdNjYq2qD8bx8BHXYJiTzH4H8BbbZkm+KaZJCElqpsL15dKyOddKhF6q2Xjtw8OhnjAd8dwgdQwhZIaEGIp3Z86v+M9/TkexyMWASW2p+Ox7eNJsruMJp8kAGOrUvphB2qkxA3O0G+p30sJ2kPO+icKw2MnE45RjEiHePdjf+IsUL+/UIAk/5skSoSnP3Gnb/3tBlTF4zajLGmjfNJZZ/QitPox+eOuxhe/ha6eCrg8j6xnh7LtxZduOJ1g' | /usr/bin/openssl base64 -d -A -out "$work/installer.sig"
   /usr/bin/openssl dgst -sha256 -verify "$work/verify.pem" -signature "$work/installer.sig" "$file"
-  /bin/zsh -f "$file" --check
-  /bin/zsh -f "$file" --install
-  /bin/zsh -f "$file" --verify
+  /bin/zsh -f "$file" --agent-install
 )
 ```
 
 </details>
 
-Stop at the first error. Keep existing installations intact. Never clear file attributes, remove quarantine, re-sign files, disable Gatekeeper or use `sudo`. If macOS intervenes, give the owner the [per-file approval instructions](#if-macos-says-not-opened). Apple has not notarized 0.0.5. Apple notarization is a separate step for the publisher.
+Stop at the first error. Keep existing installations intact. Never re-sign files, disable Gatekeeper or use `sudo`. If macOS intervenes, give the owner the [per-file approval instructions](#if-macos-says-not-opened). Apple has not notarized this release.
 
-Report the result of **--verify**. A verified installation means the files are in place. Confirm the panel separately under **Window → Extensions → Native Easing** once the owner can safely restart Premiere. Leave open work untouched.
+Report the result of **--agent-install**. A verified installation means the files are in place. Confirm the panel separately under **Window → Extensions → Native Easing** once the owner can safely restart Premiere. Leave open work untouched.
 
 ## Check the download
 
@@ -90,8 +90,8 @@ In Terminal type `shasum -a 256` followed by a space, drag in the downloaded fil
 
 | File | SHA-256 |
 | --- | --- |
-| Native-Easing-0.0.5.zip | `c74a7606f36ed35794f550faca169656ed5989d0024b09452a8511ced89c0a5f` |
-| Install-Native-Easing.command | `d37cc9aa629cda0894849390bc1573e4bff95e70a42859c9e3a1262fc8eae1ff` |
+| Native-Easing-0.0.6.zip | `af1d9a6d0478fe261f3db6096c5817a57494762d0b9eac1debf3636e460ee9b6` |
+| Install-Native-Easing.command | `783728c18db39350a069be3b3b5d2942c06fea1f8303d75a83f5e59134353eb9` |
 
 ## Use and update
 
