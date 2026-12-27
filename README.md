@@ -1,12 +1,12 @@
 # Native Easing for Premiere Pro
 
-[**Download Native Easing 0.0.4 for Mac**](https://github.com/canyazbahar/native-ease-updates/releases/download/v0.0.4/Native-Easing-0.0.4.zip) · [Install with AI](#install-with-claude-or-chatgpt)
+[**Download Native Easing 0.0.5 for Mac**](https://github.com/canyazbahar/native-ease-updates/releases/download/v0.0.5/Native-Easing-0.0.5.zip) · [Install with AI](#install-with-claude-or-chatgpt)
 
-Apply easing to selected Premiere keyframes across multiple properties. Edit speed and influence, drag curve handles and undo a multi-row edit in one step. Free for lifetime personal and commercial use of 0.0.4.
+Apply easing to selected Premiere keyframes across multiple properties. Edit speed and influence, drag curve handles and undo a multi-row edit in one step. Free for lifetime personal and commercial use of 0.0.5.
 
 **Requirements** — Apple silicon Mac, macOS 13 or later and Premiere Pro **26.5.3 build 7** running natively. Other builds, Rosetta, Intel Macs and Windows are unsupported. The panel uses private Premiere interfaces. Try a disposable project first.
 
-**Already using an earlier version?** [Follow the manual upgrade steps](#upgrade-an-earlier-version) before installation.
+**Using 0.0.4?** Choose Options → About → Check for updates, then restart Premiere after installation. For earlier versions, follow the [manual upgrade steps](#upgrade-an-earlier-version).
 
 ## Install on your Mac
 
@@ -18,11 +18,11 @@ Keep the whole extracted folder together. The installer uses the panel files nex
 
 ## Upgrade an earlier version
 
-Upgrading from 0.0.1–0.0.3 to 0.0.4 now requires the full ZIP. These steps replace the old in-panel upgrade instructions in START HERE.txt and the installer.
+Version 0.0.4 can install the signed update from Options → About. For 0.0.1 through 0.0.3 or a manual upgrade, use the full ZIP and follow these steps.
 
 1. Verify the ZIP, save your work and quit Premiere.
 2. In Finder, choose **Go → Go to Folder** and enter `~/Library/Application Support/Adobe/CEP/extensions/`.
-3. Locate the older public **Native Ease** folder. Confirm that `CSXS/manifest.xml` inside it lists `tools.nativeease.premiere.panel` and the earlier version. If the ID differs, the folder is a link or the version is unclear, stop.
+3. Locate the older public **Native Ease** or **Native Easing** folder. Confirm that `CSXS/manifest.xml` inside it lists `tools.nativeease.premiere.panel` and the earlier version. If the ID differs, the folder is a link or the version is unclear, stop.
 4. Move just that folder to a safe backup location outside the CEP extensions folder. Keep the backup until the new panel works.
 5. Follow [Install on your Mac](#install-on-your-mac) with the newly extracted ZIP. To roll back, quit Premiere, move the new public folder out of extensions and put the backup back in its original location.
 
@@ -48,7 +48,7 @@ If macOS does not offer approval for the plug-in, stop. Keep Gatekeeper and quar
 
 Give the full ZIP to an assistant with local access to your Mac and send this request.
 
-> Install Native Easing 0.0.4 for my Mac account. Follow the [official agent instructions](https://github.com/canyazbahar/native-ease-updates#install-with-claude-or-chatgpt). Verify the publisher signature and run the compatibility check, installation and verification yourself. Keep existing projects open and preserve my settings. If macOS asks for approval, pause and tell me which file it names. Report what you verified and whether Premiere needs a restart.
+> Install Native Easing 0.0.5 for my Mac account. Follow the [official agent instructions](https://github.com/canyazbahar/native-ease-updates#install-with-claude-or-chatgpt). Verify the publisher signature and run the compatibility check, installation and verification yourself. Keep existing projects open and preserve my settings. If macOS asks for approval, pause and tell me which file it names. Report what you verified and whether Premiere needs a restart.
 
 ### For the local assistant
 
@@ -57,18 +57,18 @@ Give the full ZIP to an assistant with local access to your Mac and send this re
 3. In the extracted folder, run the complete block below in a fresh zsh session as the user. It checks the installer hash, verifies the publisher signature included here and runs the three installer steps. The signature is embedded in the command so there is no second download.
 
 <details>
-<summary>Verify and install Native Easing 0.0.4</summary>
+<summary>Verify and install Native Easing 0.0.5</summary>
 
 ```zsh
 (
   set -eu
   file=./Install-Native-Easing.command
   test -f "$file" && test ! -L "$file" || exit 1
-  printf '%s  %s\n' '4b4b079fa84478b73763443ba1c98d02c180fa12581f9d98a34bd50ee27f6754' "$file" | /usr/bin/shasum -a 256 -c -
+  printf '%s  %s\n' 'd37cc9aa629cda0894849390bc1573e4bff95e70a42859c9e3a1262fc8eae1ff' "$file" | /usr/bin/shasum -a 256 -c -
   work=$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/NativeEasingCheck.XXXXXXXX")
   trap '/bin/rm -f "$work/installer.sig" "$work/verify.pem" && /bin/rmdir "$work"' EXIT
   /usr/bin/sed -n '/^-----BEGIN PUBLIC KEY-----$/,/^-----END PUBLIC KEY-----$/p' "$file" > "$work/verify.pem"
-  printf '%s' 'fmr+XfFULNbtmk0dplst8+r2sOljGhQA6nJM6kQcyhAkxH57q2moYfnmIOdsDV3IfNjRKRLEIdGqTbbsCO+cWaRTeah04K3sRiD5gf4H+jEmbWPYtvph3Citbv7KCP4VJ29JU7iZZMlzNDOMP5mnuz0ome7SISyJNQEpoJYwxOWvPtr2J03h64RlFXjV0RYFjv8R/yTNtwccMaF2dmatIMsGoPWV2jZLxM5WD/+SIKuC3o3OhDIISnxVbTHrZmfYCqaA6hMXFCpmiusVpUWG0qQltZewq1CRkf2HcEsZT6Ja8Pt59PCSjUwp25ardNcwhjCetcq1HqphfKZEG/o87sCofI1M95yAo+b0795T9/zx/zqK9EringhvN4IcrGazurB4p2Mw46Rp7mT3UFi5X0B2Hmd+ghx0FTwRnEu16l6ym5r/Csk9edlvCbdxGiIXFNfxJrciLKlntZe2VET2TcqAYG4UKqJuj64UCJwaAWru8nxOuA85i7L/EcP+gc/d' | /usr/bin/openssl base64 -d -A -out "$work/installer.sig"
+  printf '%s' 'WQHsRYGCVIlP3FpPtqb8AGi/otSDfMWyy+s2chWltEVZJVWIx7dlWGnDuYhwpSFa5y1boiNe9Gdu7CAKpVlPE/NvBtFeISIzCi4xnLgpDQ7WKb1igMYX/eAOFGiYOMtNam839h7bdiKt1X41srojZub6oE3vY3IcwyQIxn2bEMdVBe0xvnQHmAlIvfRS6cLjF/nRzp7K+T+bNBOPULIUBqVSlxzRQ23V+3/e1kdGSMtLmwhOyqY1PNiBbesqsLsGRUNRbtpZ5yCaQAtxPC8yxu1YZyDm055k6OGR0GLgjj6jSAF3Kq6s9Hw/ttTfntLJRTM3t4DWxpSePsfEsCmG8QxEPJBd4sD8yG9VIE71U5wijJ5r4e4porBe7guVX5vEj5kFzwJ/01PkTufAD8gjWZvrA4bDsXVVeLDljLoQDee34W3rJ+0Eun5SlYXKfXeUz46FuspNQjk8RxA8NkKOmo59hiyIHnC1h32Hc9AELS4DR5oYi1EnEpYE9QwCdqXw' | /usr/bin/openssl base64 -d -A -out "$work/installer.sig"
   /usr/bin/openssl dgst -sha256 -verify "$work/verify.pem" -signature "$work/installer.sig" "$file"
   /bin/zsh -f "$file" --check
   /bin/zsh -f "$file" --install
@@ -78,7 +78,7 @@ Give the full ZIP to an assistant with local access to your Mac and send this re
 
 </details>
 
-Stop at the first error. Keep existing installations intact. Never clear file attributes, remove quarantine, re-sign files, disable Gatekeeper or use `sudo`. If macOS intervenes, give the owner the [per-file approval instructions](#if-macos-says-not-opened). Apple has not notarized 0.0.4. Apple notarization is a separate step for the publisher.
+Stop at the first error. Keep existing installations intact. Never clear file attributes, remove quarantine, re-sign files, disable Gatekeeper or use `sudo`. If macOS intervenes, give the owner the [per-file approval instructions](#if-macos-says-not-opened). Apple has not notarized 0.0.5. Apple notarization is a separate step for the publisher.
 
 Report the result of **--verify**. A verified installation means the files are in place. Confirm the panel separately under **Window → Extensions → Native Easing** once the owner can safely restart Premiere. Leave open work untouched.
 
@@ -90,15 +90,18 @@ In Terminal type `shasum -a 256` followed by a space, drag in the downloaded fil
 
 | File | SHA-256 |
 | --- | --- |
-| Native-Easing-0.0.4.zip | `b215b3373a4012d464ab638292b8b6e11500663bd50c72d9a7254e4068462b6a` |
-| Install-Native-Easing.command | `4b4b079fa84478b73763443ba1c98d02c180fa12581f9d98a34bd50ee27f6754` |
+| Native-Easing-0.0.5.zip | `c74a7606f36ed35794f550faca169656ed5989d0024b09452a8511ced89c0a5f` |
+| Install-Native-Easing.command | `d37cc9aa629cda0894849390bc1573e4bff95e70a42859c9e3a1262fc8eae1ff` |
 
 ## Use and update
 
-Select neighboring keyframes on one clip in Effect Controls. Drag a selection box across rows to edit multiple properties. Click a preset with **All pairs** on. If **Auto apply** is off, click **Apply**. Numeric edits and handle drags affect the displayed interval.
+- **Direct editing.** Select adjacent keys in Effect Controls and click a preset or drag a handle. Read Values lets you inspect a curve first. All pairs covers selected rows. Turn off Auto apply to preview before clicking Apply.
+- **Multi-clip easing.** Adjust one property on one clip. Select two or more clips and click Apply to ease the matching property wherever it already has compatible keys. Keyframe times and values stay in place.
+- **Copy and Paste Animation.** Select one video clip for each step. Transfer supported effects and animation, adapting motion to the destination and timing to the clip edges. Paste can replace settings and add keys. Test on a copy with visible keys and normal-speed clips. Undo may take multiple steps.
+- **Graph controls.** Hold Shift and drag sideways or vertically to snap. Adjust the preview and thumbnail size, show or hide names, and edit the four Bézier coordinates together.
 
 Only *My most used Simple Presets* ships. *Sick* is unavailable because it requires infinite endpoint speed. Use Linear or independent temporal Bezier handles. Hold, color, switches and linked or automatic handles are unsupported. Audio support is limited.
 
-Automatic update checks can be disabled in **Options → About**. For this release, use the [manual upgrade steps](#upgrade-an-earlier-version) if an earlier version is installed.
+Automatic update checks can be disabled in **Options → About**. The .sig file on the release page is for the updater. For manual installation you only need the ZIP.
 
 To uninstall, quit Premiere and move only the public extension folder out of the per-user extensions folder. New installs use **Native Easing**. Updates may retain the old folder name. Identify the public panel by the ID `tools.nativeease.premiere.panel` in CSXS/manifest.xml.
