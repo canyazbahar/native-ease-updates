@@ -14,19 +14,23 @@ Apply easing to selected Premiere keyframes across multiple properties. Edit spe
 
 The release ZIP works offline. If you have only the installer, it downloads the 0.0.3 ZIP and verifies the publisher’s signature before extraction. Keep the .command file beside the extracted Native Ease folder for an offline install. The installer leaves other versions in place. Existing users can upgrade through **Options → About → Check for updates**.
 
-**Finder alternative** — If the installer itself is blocked, quit Premiere and use Finder’s **Go → Go to Folder**. Enter `~/Library/Application Support/Adobe/CEP/extensions/` and copy the inner **Native Ease** folder there. Create missing folders if needed. Stop if an earlier copy exists.
+## If macOS says “Not Opened”
 
-## “NativeEase.bundle” Not Opened
+There can be two separate checks. **Install-Native-Ease.command** runs the installer. **NativeEase.bundle** is the native plug-in Premiere loads. Approving one may still leave the other blocked.
 
-The CEP panel is self-signed. The native bundle is ad hoc signed without Apple notarization. Approving unverified software carries risk. A matching hash confirms that the file matches the published download. It cannot guarantee safety.
+The installer and native plug-in lack Apple notarization. The CEP package is self-signed. A matching checksum confirms the download matches this release. It cannot guarantee safety. Stop if the checksum differs, you do not trust the source or macOS reports malware or damage.
 
-Only if you trust this release, the checksum matches and the alert specifically says Apple could not verify **NativeEase.bundle**, you can choose to approve that one component.
+### Install-Native-Ease.command
 
-1. Click **Done** and close the Native Ease panel in Premiere.
-2. Open **Apple menu → System Settings → Privacy & Security**. Scroll to **Security**. If **NativeEase.bundle** appears, choose **Open Anyway** for that item only.
-3. Confirm personally in macOS if prompted. Reopen **Window → Extensions → Native Ease**. If the preset grid is empty, save your work and restart Premiere.
+Choose **Done** to keep the installer. If you trust the verified download and Apple says it could not verify this file, you can open **System Settings → Privacy & Security**, find **Install-Native-Ease.command** under Security and choose **Open Anyway** for that item. Confirm personally in macOS. If the installer has already reported success, go straight to Premiere.
 
-Stop if the checksum differs, macOS reports malware or damage, or your Mac does not offer the approval. Never disable Gatekeeper, remove quarantine, re-sign the bundle or send a password to an assistant. [Apple’s security guidance](https://support.apple.com/en-us/102445)
+**Manual installation** — To skip the script, quit Premiere and use **Go → Go to Folder** in Finder. Enter `~/Library/Application Support/Adobe/CEP/extensions/` and copy the inner **Native Ease** folder there. Create missing folders if needed. Stop if a different copy already exists. Launch Premiere and choose **Window → Extensions → Native Ease**.
+
+### NativeEase.bundle
+
+If Apple says it could not verify **NativeEase.bundle** when you open the panel, click **Done** and close the panel. Only if you trust the verified download, follow the same per-item approval steps above for **NativeEase.bundle**. Reopen the panel. If the preset grid is empty, save your work and restart Premiere.
+
+If macOS does not offer approval for the plug-in, stop. Keep Gatekeeper and quarantine intact. Never re-sign the bundle or send your password to an assistant. [Apple’s security guidance](https://support.apple.com/en-us/102445)
 
 ## Install with Claude or ChatGPT
 
