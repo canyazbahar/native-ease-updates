@@ -10,11 +10,17 @@ Apply easing to selected Premiere keyframes across multiple properties. Edit spe
 
 ## Install on your Mac
 
-1. Download the **release ZIP** above. Check its SHA-256 against the table below. Unzip with Finder.
-2. Double-click **Install-Native-Easing.command**. It verifies the panel files and installs them for your account. This manual route skips the agent confirmation prompt. Run it without `sudo`.
-3. If Premiere is open, save your work and restart it. Choose **Window → Extensions → Native Easing**. The panel should show the Simple Presets grid.
+**First install on Mac** · You may need to approve **Install-Native-Easing.command** in System Settings. If you see **“Not Opened”**, click **Done** to keep the file. **Move to Trash** removes the installer.
 
-Keep the whole extracted folder together. The installer uses the panel files next to it and works offline. GitHub’s two automatic source archives contain only a version number.
+1. Download the Mac ZIP above and [check its SHA-256](#check-the-download). If it differs, stop. Unzip in Finder and keep the folder together.
+2. Double-click **Install-Native-Easing.command**. If Terminal reports a successful installation, skip to step 5.
+3. If Apple says it could not verify the installer, click **Done**. Continue only if you trust the verified download. **Stop if macOS reports malware or damage.**
+4. Open **Apple menu → System Settings → Privacy & Security**. Scroll down to **Security** and find **Install-Native-Easing.command**. Click **Open Anyway** for that file and confirm in macOS. If you see **Open** first, click it to reach **Open Anyway**. Wait for Terminal to confirm installation.
+5. Open Premiere Pro, or save your work and restart it if it was already open. Choose **Window → Extensions → Native Easing** and look for the **Simple Presets** grid.
+
+**No Open Anyway button?** [Apple says it appears for about an hour](https://support.apple.com/guide/mac-help/mh40616/mac) after an opening attempt. If that time has passed, double-click the installer again and check Settings. If approval is still unavailable, stop and contact your Mac administrator. Keep Gatekeeper enabled.
+
+The installer verifies the panel files and installs them for your account without `sudo`. GitHub’s automatic source archives do not include the installer.
 
 ## Upgrade an earlier version
 
@@ -28,13 +34,11 @@ Versions 0.0.4 and 0.0.5 can install the signed update from Options → About. F
 
 ## If macOS says Not Opened
 
-When you run **Install-Native-Easing.command**, macOS may ask you to approve the installer once. After you approve and run it, the installer clears the download quarantine attribute from the installed **Native Easing** folder so Premiere can load **NativeEasing.bundle** without a second prompt. If you install manually with Finder instead, macOS may still ask about **NativeEasing.bundle** separately.
-
-The installer has a detached publisher signature. Apple has not notarized this release. The CEP package is self-signed. A matching checksum confirms the download matches this release. It cannot guarantee safety. Stop if the checksum differs, you do not trust the source or macOS reports malware or damage.
-
 ### Install-Native-Easing.command
 
-Choose **Done** to keep the installer. If you trust the verified download and Apple says it could not verify this file, you can open **System Settings → Privacy & Security**, find **Install-Native-Easing.command** under Security and choose **Open Anyway** for that item. Confirm personally in macOS. If the installer has already reported success, go straight to Premiere.
+If the alert names the installer, follow [steps 3–5 above](#install-on-your-mac). The installer needs to run before it can clear quarantine on the installed extension. Copying the folder manually can leave a separate warning for **NativeEasing.bundle**.
+
+Apple has not notarized this release. The publisher’s detached signature and the self-signed CEP package are separate from Apple’s checks. A matching checksum confirms you have the published file. It cannot guarantee safety.
 
 **Manual installation** — To skip the script, quit Premiere and use **Go → Go to Folder** in Finder. Enter `~/Library/Application Support/Adobe/CEP/extensions/` and copy the inner **Native Easing** folder there. Create missing folders if needed. Stop if any previous public installation exists. See [Upgrade an earlier version](#upgrade-an-earlier-version). Launch Premiere and choose **Window → Extensions → Native Easing**.
 
@@ -46,7 +50,7 @@ If macOS does not offer approval for the plug-in, stop. Keep Gatekeeper and quar
 
 ## Install with Claude or ChatGPT
 
-For a new installation, your assistant starts a system authentication prompt. Approve it with Touch ID, Apple Watch or your Mac password. Cancel to stop. Only macOS receives your credentials. Existing verified copies need no new approval. The installer clears quarantine on the installed extension so Premiere loads it in one shot.
+For a new installation, your assistant starts a system authentication prompt. Approve it with Touch ID, Apple Watch or your Mac password. Cancel to stop. Only macOS receives your credentials. Existing verified copies need no new approval. This prompt is separate from the [macOS file approval](#install-on-your-mac) you may see when double-clicking the installer.
 
 Give the full ZIP to an assistant with local access to your Mac and send this request.
 
@@ -90,7 +94,7 @@ In Terminal type `shasum -a 256` followed by a space, drag in the downloaded fil
 
 | File | SHA-256 |
 | --- | --- |
-| Native-Easing-0.0.6.zip | `af1d9a6d0478fe261f3db6096c5817a57494762d0b9eac1debf3636e460ee9b6` |
+| Native-Easing-0.0.6.zip | `c5f695f52b29a97af668fc9b4b7628617299d33cf4234c0e904f3075fd873cd1` |
 | Install-Native-Easing.command | `783728c18db39350a069be3b3b5d2942c06fea1f8303d75a83f5e59134353eb9` |
 
 ## Use and update
