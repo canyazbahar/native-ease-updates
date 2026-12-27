@@ -1,12 +1,12 @@
 # Native Easing for Premiere Pro
 
-[**Download Native Easing 0.0.6 for Mac**](https://github.com/canyazbahar/native-ease-updates/releases/download/v0.0.6/Native-Easing-0.0.6.zip) · [Install with AI](#install-with-claude-or-chatgpt)
+[**Download Native Easing 0.0.7 for Mac**](https://github.com/canyazbahar/native-ease-updates/releases/download/v0.0.7/Native-Easing-0.0.7.zip) · [Install with AI](#install-with-claude-or-chatgpt)
 
-Apply easing to selected Premiere keyframes across multiple properties. Edit speed and influence, drag curve handles and undo a multi-row edit in one step. Free for lifetime personal and commercial use of 0.0.6.
+Apply easing to selected Premiere keyframes across multiple properties. Edit speed and influence, drag curve handles and undo a multi-row edit in one step. Free for lifetime personal and commercial use of 0.0.7.
 
 **Requirements** — Apple silicon Mac, macOS 13 or later and Premiere Pro **26.5.3 build 7** running natively. Other builds, Rosetta, Intel Macs and Windows are unsupported. The panel uses private Premiere interfaces. Try a disposable project first.
 
-**Using 0.0.4 or 0.0.5?** Choose Options → About → Check for updates, then restart Premiere after installation. For earlier versions, follow the [manual upgrade steps](#upgrade-an-earlier-version).
+**Using 0.0.4, 0.0.5 or 0.0.6?** Choose Options → About → Check for updates, then restart Premiere after installation. For earlier versions, follow the [manual upgrade steps](#upgrade-an-earlier-version).
 
 ## Install on your Mac
 
@@ -16,7 +16,7 @@ Apply easing to selected Premiere keyframes across multiple properties. Edit spe
 2. Double-click **Install-Native-Easing.command**. If Terminal reports a successful installation, skip to step 5.
 3. If Apple says it could not verify the installer, click **Done**. Continue only if you trust the verified download. **Stop if macOS reports malware or damage.**
 4. Open **Apple menu → System Settings → Privacy & Security**. Scroll down to **Security** and find **Install-Native-Easing.command**. Click **Open Anyway** for that file and confirm in macOS. If you see **Open** first, click it to reach **Open Anyway**. Wait for Terminal to confirm installation.
-5. Open Premiere Pro, or save your work and restart it if it was already open. Choose **Window → Extensions → Native Easing** and look for the **Simple Presets** grid.
+5. Open Premiere Pro, or save your work and restart it if it was already open. Choose **Window → Extensions → Native Easing** and look for the **Canyazbahar** preset library.
 
 **No Open Anyway button?** [Apple says it appears for about an hour](https://support.apple.com/guide/mac-help/mh40616/mac) after an opening attempt. If that time has passed, double-click the installer again and check Settings. If approval is still unavailable, stop and contact your Mac administrator. Keep Gatekeeper enabled.
 
@@ -24,7 +24,7 @@ The installer verifies the panel files and installs them for your account withou
 
 ## Upgrade an earlier version
 
-Versions 0.0.4 and 0.0.5 can install the signed update from Options → About. For 0.0.1 through 0.0.3 or a manual upgrade, use the full ZIP and follow these steps.
+Versions 0.0.4, 0.0.5 and 0.0.6 can install the signed update from Options → About. For 0.0.1 through 0.0.3 or a manual upgrade, use the full ZIP and follow these steps.
 
 1. Verify the ZIP, save your work and quit Premiere.
 2. In Finder, choose **Go → Go to Folder** and enter `~/Library/Application Support/Adobe/CEP/extensions/`.
@@ -54,7 +54,7 @@ For a new installation, your assistant starts a system authentication prompt. Ap
 
 Give the full ZIP to an assistant with local access to your Mac and send this request.
 
-> Install Native Easing 0.0.6 for my Mac account. Follow the [official agent instructions](https://github.com/canyazbahar/native-ease-updates#install-with-claude-or-chatgpt). Verify the publisher signature and run the agent installer once. Keep existing projects open and preserve my settings. Let me confirm in macOS. Report what you verified and whether Premiere needs a restart.
+> Install Native Easing 0.0.7 for my Mac account. Follow the [official agent instructions](https://github.com/canyazbahar/native-ease-updates#install-with-claude-or-chatgpt). Verify the publisher signature and run the agent installer once. Keep existing projects open and preserve my settings. Let me confirm in macOS. Report what you verified and whether Premiere needs a restart.
 
 ### For the local assistant
 
@@ -63,18 +63,18 @@ Give the full ZIP to an assistant with local access to your Mac and send this re
 3. In the extracted folder, run the complete block below in a fresh zsh session as the user. It checks the installer hash, verifies the publisher signature included here and runs the agent installer once. The signature is embedded in the command so there is no second download.
 
 <details>
-<summary>Verify and install Native Easing 0.0.6</summary>
+<summary>Verify and install Native Easing 0.0.7</summary>
 
 ```zsh
 (
   set -eu
   file=./Install-Native-Easing.command
   test -f "$file" && test ! -L "$file" || exit 1
-  printf '%s  %s\n' '783728c18db39350a069be3b3b5d2942c06fea1f8303d75a83f5e59134353eb9' "$file" | /usr/bin/shasum -a 256 -c -
+  printf '%s  %s\n' '1b69ae639897f21d060f95b5b3f0b7c7d25265cfbed294a004dfcf86eed3ecea' "$file" | /usr/bin/shasum -a 256 -c -
   work=$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/NativeEasingCheck.XXXXXXXX")
   trap '/bin/rm -f "$work/installer.sig" "$work/verify.pem" && /bin/rmdir "$work"' EXIT
   /usr/bin/sed -n '/^-----BEGIN PUBLIC KEY-----$/,/^-----END PUBLIC KEY-----$/p' "$file" > "$work/verify.pem"
-  printf '%s' 'YEiOuh1WyIMjoe/BfecRbt76774fY0FDXMq11j5aSg+unWPukjTXCWzXYOfSiqNIHniI/DHseHJzOjN7/tAxYNdHYnyG4ePaHVuzPRETm34UAG4jUPCW+JJ+RzEYREV1DRUZHncnVpZSefWLf2a4FYPuTIR0Cytc+Ewx+oITD86NKD5D+JjTBCa+W62aHVYhoNKyWTV5dR1bBYeb3zu1tCg1h87hgIVIfcC7d1XxYsP6wd4rERqAxwQxfvoiqoCTYgXQoIdNjYq2qD8bx8BHXYJiTzH4H8BbbZkm+KaZJCElqpsL15dKyOddKhF6q2Xjtw8OhnjAd8dwgdQwhZIaEGIp3Z86v+M9/TkexyMWASW2p+Ox7eNJsruMJp8kAGOrUvphB2qkxA3O0G+p30sJ2kPO+icKw2MnE45RjEiHePdjf+IsUL+/UIAk/5skSoSnP3Gnb/3tBlTF4zajLGmjfNJZZ/QitPox+eOuxhe/ha6eCrg8j6xnh7LtxZduOJ1g' | /usr/bin/openssl base64 -d -A -out "$work/installer.sig"
+  printf '%s' 'nPWNDh3xI2Ke75MtZojqWzEQq7QiIfz4JI/J4KFye70Uy1eR2DIyjk0RobSehCWpSOEdX/1OyDtgYOkEoTQPFtY2b48siKkBs4QcT2N0fsoCPPeN6aBfU72ClKw8LJr9coOKJm3trYRiGhqhyvb4kD9edVmZbt4o8zAYCXETHeA/5d3UAsw+ZWeR54DOsFgCj5XY0rDomsXFozO1LheXeC/zeQMwE3l7rELklIA+Y8+t/wyxaI7ZAg1HVSTsrcrvQ4WMTg0lubavJJLE08rz0uscKb5A+ziPpQwYKFlcOTF3leyCrZTdOO09Nd8QNyl4fLB1mNJSdmlhGXxCcsZkD20LHlDiHA7MQo3pYZrYMXPCawZ/s05HYeBGgZGd5J9XF05xFSDqEPExo5iXhekahZSRZoZK2NHIiDjecHP2v4f+Nxg9kxOJfpQ2QNBtHyhp7kVfK4jJc31YpVYq0ddhVTFtNi//yDRIT3ffx2uVLhZ+ePOY7FJHtuOdSAM4gK1v' | /usr/bin/openssl base64 -d -A -out "$work/installer.sig"
   /usr/bin/openssl dgst -sha256 -verify "$work/verify.pem" -signature "$work/installer.sig" "$file"
   /bin/zsh -f "$file" --agent-install
 )
@@ -94,8 +94,8 @@ In Terminal type `shasum -a 256` followed by a space, drag in the downloaded fil
 
 | File | SHA-256 |
 | --- | --- |
-| Native-Easing-0.0.6.zip | `c5f695f52b29a97af668fc9b4b7628617299d33cf4234c0e904f3075fd873cd1` |
-| Install-Native-Easing.command | `783728c18db39350a069be3b3b5d2942c06fea1f8303d75a83f5e59134353eb9` |
+| Native-Easing-0.0.7.zip | `f5dd1590b060e4a5a238d410e7c8d6ca668aa54e1505e4e7832b6880e1a6d2de` |
+| Install-Native-Easing.command | `1b69ae639897f21d060f95b5b3f0b7c7d25265cfbed294a004dfcf86eed3ecea` |
 
 ## Use and update
 
@@ -104,7 +104,9 @@ In Terminal type `shasum -a 256` followed by a space, drag in the downloaded fil
 - **Copy and Paste Animation.** Select one video clip for each step. Transfer supported effects and animation, adapting motion to the destination and timing to the clip edges. Paste can replace settings and add keys. Test on a copy with visible keys and normal-speed clips. Undo may take multiple steps.
 - **Graph controls.** Hold Shift and drag sideways or vertically to snap. Adjust the preview and thumbnail size, show or hide names, and edit the four Bézier coordinates together.
 
-Only *My most used Simple Presets* ships. *Sick* is unavailable because it requires infinite endpoint speed. Use Linear or independent temporal Bezier handles. Hold, color, switches and linked or automatic handles are unsupported. Audio support is limited.
+To rename the *Canyazbahar* library, click the pencil beside its name. Press **Enter** to save or **Esc** to cancel. Clear the field and press **Enter** to restore the default. Your custom name stays on this Mac.
+
+*Sick* is unavailable because it requires infinite endpoint speed. Use Linear or independent temporal Bezier handles. Hold, color, switches and linked or automatic handles are unsupported. Audio support is limited.
 
 Automatic update checks can be disabled in **Options → About**. The .sig file on the release page is for the updater. For manual installation you only need the ZIP.
 
